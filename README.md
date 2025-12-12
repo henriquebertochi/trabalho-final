@@ -1,144 +1,70 @@
-# Matuê Programador - Portfolio Next.js
+# 📄 README: Matuê Programador - Full Stack do Trap
 
-## 📋 Descrição Geral do Projeto
-
-Este projeto representa a migração de um portfolio pessoal estático (HTML/CSS/JS) para Next.js, aproveitando as diferentes estratégias de renderização do framework para otimizar performance, SEO e experiência do usuário.
-
-O site é um portfolio temático com personalidade trap/hip-hop, apresentando informações profissionais de forma criativa e descontraída. A migração para Next.js permite explorar renderização híbrida, onde cada página utiliza a estratégia mais adequada às suas necessidades específicas.
+Este é o código-fonte de um portfólio pessoal construído com **Next.js** (App Router) e estilizado com um tema vibrante estilo "Trapper/Neon". O projeto demonstra o uso de diferentes estratégias de renderização do Next.js (SSG, ISR, CSR) para otimizar a performance, conforme detalhado no relatório técnico.
 
 ---
 
-## 🏗️ Arquitetura e Renderização
+### 💻 Stack e Funcionalidades
 
-### Páginas Implementadas
-
-#### 1. **Home (`/`)** - SSG (Static Site Generation)
-- **Arquivo:** `app/page.js`
-- **Tipo de Renderização:** Static Site Generation
-- **Justificativa Técnica:** A página inicial contém conteúdo completamente estático (foto de perfil, nome, localização e slogan). Como não há dados que mudam frequentemente, gerar o HTML no momento do build resulta em carregamento instantâneo, melhor SEO e menor carga no servidor. O Next.js pré-renderiza a página uma única vez durante o build, servindo HTML puro para todos os usuários.
-
-#### 2. **Portfolio (`/portfolio`)** - ISR (Incremental Static Regeneration)
-- **Arquivo:** `app/portfolio/page.js`
-- **Tipo de Renderização:** Incremental Static Regeneration
-- **Configuração:** `export const revalidate = 60` (revalidação a cada 60 segundos)
-- **Justificativa Técnica:** A página de portfolio contém projetos e skills que podem ser atualizados periodicamente. O ISR oferece o melhor dos dois mundos: performance de uma página estática com a capacidade de atualização automática. A cada 60 segundos, após uma requisição, o Next.js regenera a página em background, garantindo conteúdo atualizado sem sacrificar performance. Ideal para conteúdo que muda ocasionalmente, como novos projetos ou atualizações de skills.
-
-#### 3. **Contato (`/contato`)** - CSR (Client-Side Rendering)
-- **Arquivo:** `app/contato/page.js`
-- **Tipo de Renderização:** Client-Side Rendering
-- **Diretiva:** `'use client'`
-- **Justificativa Técnica:** A página de contato contém um formulário interativo com gerenciamento de estado React (controle de inputs, validação, feedback de envio). Como requer interatividade imediata do usuário e não beneficia de SEO (formulários não precisam ser indexados), o CSR é a escolha ideal. O JavaScript é executado no navegador, permitindo atualizações instantâneas da interface conforme o usuário digita e interage com o formulário.
+| Item | Tecnologia / Detalhe | Finalidade |
+| :--- | :--- | :--- |
+| **Framework** | Next.js (versão 13+, App Router) | Roteamento e Renderização Otimizada. |
+| **Estilização** | CSS Global | Tema Dark/Neon com animações e gradientes avançados. |
+| **Home Page (`/`)** | **SSG (Static Site Generation)** | Desempenho máximo (Performance > 98), conteúdo gerado no *build*. |
+| **Portfólio (`/portfolio`)** | **ISR (Incremental Static Regeneration)** | Conteúdo revalidado a cada 60 segundos (`export const revalidate = 60`), equilibrando performance e atualização. |
+| **Contato (`/contato`)** | **CSR (Client-Side Rendering)** | Formulário interativo (`'use client'`, `useState`) para interações dinâmicas. |
 
 ---
 
-## 🎨 Componentes e Estrutura
+### ⚙️ Acesse o projeto no Vercel
+- https://trabalho-final-eight-mu.vercel.app/
 
-### Componentes Reutilizáveis
+### ⚙️ Como Executar o Projeto Localmente
 
-- **Header** (`components/Header.js`): Navegação global com links para todas as páginas
-- **SocialIcons** (`components/SocialIcons.js`): Ícones de redes sociais SVG otimizados
+Siga os passos abaixo para configurar e rodar o portfólio na sua máquina.
 
-### Estilização
+#### 1. Pré-requisitos
+Você precisa ter o **Node.js** (versão LTS recomendada) instalado.
 
-- **globals.css**: Estilos globais com tema cyberpunk/neon
-- Animações CSS customizadas (gradientes animados, efeitos neon, transições suaves)
-- Design responsivo para dispositivos móveis
+#### 2. Clonar e Navegar
 
----
-
-## 🚀 Deploy e Tecnologias
-
-### Stack Tecnológica
-- **Framework:** Next.js 14+ (App Router)
-- **Linguagem:** JavaScript/React
-- **Estilização:** CSS puro customizado (sem frameworks CSS)
-- **Animações:** CSS Keyframes nativas
-- **Deploy:** Vercel
-
-### Deploy
-O projeto está configurado para deploy automático na Vercel, aproveitando:
-- Build otimizado automático
-- Cache inteligente de páginas estáticas
-- Edge Network global para baixa latência
-- Regeneração incremental automática (ISR)
-
----
-
-## 📊 Análise de Performance - Lighthouse
-
-### Metodologia
-A análise foi realizada utilizando o Google Lighthouse em modo incógnito para evitar interferências de extensões do navegador. As métricas foram coletadas para cada página do projeto.
-
-### Resultados - Projeto Original (HTML/CSS/JS)
-*(A ser preenchido com os dados da análise)*
-
-| Página | Performance | Acessibilidade | Boas Práticas | SEO |
-|--------|-------------|----------------|---------------|-----|
-| Home   | - | - | - | - |
-| Portfolio | - | - | - | - |
-| Contato | - | - | - | - |
-
-### Resultados - Projeto Next.js (Vercel)
-*(A ser preenchido com os dados da análise)*
-
-| Página | Performance | Acessibilidade | Boas Práticas | SEO |
-|--------|-------------|----------------|---------------|-----|
-| Home (SSG)   | - | - | - | - |
-| Portfolio (ISR) | - | - | - | - |
-| Contato (CSR) | - | - | - | - |
-
-### Análise Comparativa
-*(A ser preenchido após coleta dos dados)*
-
-**Melhorias Observadas:**
-- ...
-
-**Áreas de Atenção:**
-- ...
-
-**Impacto das Estratégias de Renderização:**
-- **SSG (Home):** Esperado melhor performance e SEO devido ao HTML pré-renderizado
-- **ISR (Portfolio):** Performance próxima ao SSG com benefício de atualização automática
-- **CSR (Contato):** Possível score menor de SEO (aceitável para formulário), mas interatividade otimizada
-
----
-
-## 🎯 Frontend Desacoplado
-
-Este projeto representa uma abordagem de **frontend desacoplado (Jamstack)** pelas seguintes razões:
-
-1. **Separação de Responsabilidades:** O frontend Next.js é independente de qualquer backend específico, podendo consumir APIs de diferentes fontes
-2. **Renderização Híbrida:** Diferentes estratégias de renderização são escolhidas por página, não por limitação tecnológica
-3. **Deploy Independente:** O frontend pode ser atualizado e deployado sem afetar sistemas backend
-4. **Escalabilidade:** Páginas estáticas podem ser servidas via CDN globalmente, reduzindo carga em servidores
-5. **Flexibilidade:** Fácil integração com headless CMS, APIs externas ou microserviços no futuro
-
-A arquitetura permite que o projeto evolua adicionando novas funcionalidades (como integração com CMS, autenticação, etc.) sem refatoração completa, apenas conectando novos serviços às páginas existentes.
-
----
-
-## 🛠️ Como Executar Localmente
+Primeiro, clone o repositório e entre na pasta do projeto:
 
 ```bash
-# Instalar dependências
+# Clone o repositório
+git clone [URL_DO_SEU_REPOSITORIO]
+
+# Navegue para a pasta do projeto
+cd [nome-da-pasta-do-projeto]
+3. Instalar Dependências
+O Next.js é a dependência principal. Instale usando seu gerenciador de pacotes preferido:
+
+Bash
+
+# Com npm
 npm install
 
-# Rodar em desenvolvimento
+# Ou com yarn
+yarn install
+4. Rodar o Servidor de Desenvolvimento
+Inicie o servidor de desenvolvimento. Ele usará o Fast Refresh e estará acessível para testes locais:
+
+Bash
+
+# Com npm
 npm run dev
 
-# Build para produção
+# Ou com yarn
+yarn dev
+O projeto estará rodando em http://localhost:3000.
+
+5. Gerar Build para Produção (Opcional)
+Se você deseja testar a versão otimizada ou preparar para o deploy (o que dispara o SSG/ISR):
+
+Bash
+
+# 1. Gerar o build (cria a pasta .next/)
 npm run build
 
-# Rodar build de produção
+# 2. Rodar a versão de produção (acessível em http://localhost:3000)
 npm start
-```
-
-Acesse `http://localhost:3000`
-
----
-
-## 📝 Conclusão
-
-A migração para Next.js demonstrou como escolher conscientemente estratégias de renderização pode otimizar tanto a experiência do usuário quanto a eficiência do desenvolvimento. Cada página utiliza a abordagem mais adequada às suas necessidades específicas, resultando em um site rápido, escalável e fácil de manter.
-
-As métricas do Lighthouse (a serem completadas) irão validar quantitativamente os benefícios dessa arquitetura híbrida, especialmente em termos de performance, SEO e boas práticas de desenvolvimento web moderno.
